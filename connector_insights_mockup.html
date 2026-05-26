@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connector Intelligence Hub — Godrej Capital</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; background: #f4f4f0; color: #1a1a1a; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  .ms-header { background: #0f6cbd; }
+  .ms-header-inner { max-width: 720px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 10px; }
+  .ms-logo { width: 22px; height: 22px; background: white; border-radius: 3px; display: flex; align-items: center; justify-content: center; }
+  .ms-header-text { color: white; font-size: 14px; font-weight: 500; }
+  .form-wrap { background: #f4f4f0; min-height: 100vh; padding-bottom: 40px; }
+  .form-hero { background: #0f6cbd; padding: 28px 24px 0; }
+  .form-hero-inner { max-width: 680px; margin: 0 auto; }
+  .form-card-header { background: #0f6cbd; border-radius: 8px 8px 0 0; padding: 22px 32px 28px; border-left: 6px solid #50e6ff; }
+  .form-title { color: white; font-size: 24px; font-weight: 600; margin-bottom: 8px; }
+  .form-subtitle { color: rgba(255,255,255,0.85); font-size: 13px; line-height: 1.6; }
+  .form-body { max-width: 680px; margin: 0 auto; background: white; border: 1px solid #e0e0e0; border-top: none; border-radius: 0 0 8px 8px; padding: 28px 32px 32px; }
+  .form-required { font-size: 12px; color: #666; margin-bottom: 22px; }
+  .form-required span { color: #d13438; }
+  .q-block { margin-bottom: 24px; }
+  .q-label { font-size: 14px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px; }
+  .q-label .req { color: #d13438; }
+  .q-input { width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 10px 13px; font-size: 14px; color: #1a1a1a; background: white; outline: none; font-family: inherit; }
+  .q-input:focus { border-color: #0f6cbd; box-shadow: 0 0 0 2px rgba(15,108,189,0.15); }
+  .q-textarea { resize: vertical; min-height: 120px; }
+  .submit-row { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; padding-top: 22px; border-top: 1px solid #e8e8e8; }
+  .ms-btn { background: #0f6cbd; color: white; border: none; border-radius: 4px; padding: 10px 28px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: inherit; }
+  .ms-btn:hover { background: #115ea3; }
+  .ms-btn-ghost { background: transparent; color: #666; border: none; font-size: 14px; cursor: pointer; font-family: inherit; }
+  .form-footer { text-align: center; padding: 18px 0 10px; font-size: 12px; color: #999; }
+  .ai-launch { display: flex; align-items: center; justify-content: center; padding: 24px 0 0; }
+  .ai-btn { background: #5c2d91; color: white; border: none; border-radius: 6px; padding: 14px 32px; font-size: 15px; font-weight: 500; cursor: pointer; font-family: inherit; display: flex; align-items: center; gap: 12px; }
+  .ai-btn:hover { background: #4a2272; }
+  .ai-badge { background: rgba(255,255,255,0.2); border-radius: 4px; padding: 3px 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
+
+  .dash-header { background: #1b1b2f; }
+  .dash-header-inner { max-width: 960px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
+  .dash-logo-group { display: flex; align-items: center; gap: 12px; }
+  .dash-logo-icon { width: 30px; height: 30px; background: #5c2d91; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+  .dash-title { color: white; font-size: 16px; font-weight: 600; }
+  .dash-sub { color: rgba(255,255,255,0.45); font-size: 12px; margin-top: 2px; }
+  .dash-meta { text-align: right; }
+  .dash-meta-label { font-size: 11px; color: rgba(255,255,255,0.35); }
+  .dash-meta-val { font-size: 12px; color: rgba(255,255,255,0.65); font-weight: 500; }
+  .back-btn { background: transparent; color: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; padding: 6px 14px; font-size: 12px; cursor: pointer; font-family: inherit; margin-right: 16px; }
+  .back-btn:hover { color: white; border-color: rgba(255,255,255,0.35); }
+  .dash-body { background: #f4f4f0; padding: 20px 24px 48px; max-width: 960px; margin: 0 auto; }
+  .metric-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .metric-card { background: #ebebea; border-radius: 8px; padding: 14px 16px; }
+  .metric-label { font-size: 11px; color: #666; margin-bottom: 5px; }
+  .metric-val { font-size: 26px; font-weight: 600; color: #1a1a1a; line-height: 1; }
+  .metric-sub { font-size: 11px; color: #999; margin-top: 5px; }
+  .metric-up { color: #107c10; }
+  .metric-down { color: #d13438; }
+  .chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  .chart-card { background: white; border: 1px solid #e0e0e0; border-radius: 10px; padding: 16px 18px; }
+  .chart-card-title { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-bottom: 14px; }
+  .full-card { background: white; border: 1px solid #e0e0e0; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+  .sent-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .sent-label { font-size: 12px; color: #555; width: 68px; flex-shrink: 0; }
+  .sent-bar-wrap { flex: 1; height: 10px; background: #f0f0f0; border-radius: 5px; overflow: hidden; }
+  .sent-bar { height: 100%; border-radius: 5px; }
+  .sent-pct { font-size: 12px; font-weight: 600; color: #1a1a1a; width: 36px; text-align: right; flex-shrink: 0; }
+  .legend-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #555; }
+  .legend-sq { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+  .mini-table { width: 100%; font-size: 13px; border-collapse: collapse; }
+  .mini-table th { font-weight: 600; color: #666; text-align: left; padding: 6px 10px; border-bottom: 1px solid #e8e8e8; font-size: 12px; }
+  .mini-table td { padding: 8px 10px; border-bottom: 1px solid #f0f0f0; color: #1a1a1a; }
+  .mini-table tr:last-child td { border-bottom: none; }
+  .status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; }
+  .ai-card { background: white; border: 1px solid #e0e0e0; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+  .ai-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .ai-card-icon { width: 26px; height: 26px; background: #5c2d91; border-radius: 5px; display: flex; align-items: center; justify-content: center; }
+  .ai-card-title { font-size: 13px; font-weight: 600; color: #1a1a1a; }
+  .ai-tag { font-size: 10px; font-weight: 600; padding: 3px 10px; border-radius: 4px; background: #eeedfe; color: #3c3489; margin-left: auto; }
+  .insight-list { display: flex; flex-direction: column; gap: 12px; }
+  .insight-item { display: flex; gap: 12px; align-items: flex-start; }
+  .insight-dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+  .dot-warn { background: #ba7517; }
+  .dot-ok { background: #107c10; }
+  .dot-info { background: #0f6cbd; }
+  .insight-text { font-size: 13px; color: #444; line-height: 1.6; }
+  .insight-text strong { color: #1a1a1a; font-weight: 600; }
+  .dash-footer { text-align: center; font-size: 11px; color: #aaa; padding-top: 10px; }
+</style>
+</head>
+<body>
+
+<!-- SCREEN 1: MICROSOFT FORMS -->
+<div id="screen-form" class="screen active">
+  <div class="ms-header">
+    <div class="ms-header-inner">
+      <div class="ms-logo">
+        <svg width="14" height="14" viewBox="0 0 14 14"><rect x="0" y="0" width="6" height="6" fill="#f35325"/><rect x="7" y="0" width="6" height="6" fill="#81bc06"/><rect x="0" y="7" width="6" height="6" fill="#05a6f0"/><rect x="7" y="7" width="6" height="6" fill="#ffba08"/></svg>
+      </div>
+      <span class="ms-header-text">Microsoft Forms</span>
+    </div>
+  </div>
+
+  <div class="form-wrap">
+    <div class="form-hero">
+      <div class="form-hero-inner">
+        <div class="form-card-header">
+          <div class="form-title">Connector Discussion Feedback</div>
+          <div class="form-subtitle">Godrej Capital · Affordable Housing Finance · Field Research Form<br>This form captures structured insights from connector meetings across Tier 2/3 branches.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:16px 24px 0;">
+      <div class="form-body">
+        <div class="form-required">Questions marked with <span>*</span> are required.</div>
+
+        <div class="q-block">
+          <div class="q-label">Employee ID <span class="req">*</span></div>
+          <input class="q-input" type="text" placeholder="e.g. GC-10042" />
+        </div>
+
+        <div class="q-block">
+          <div class="q-label">Connector Code <span class="req">*</span></div>
+          <input class="q-input" type="text" placeholder="e.g. CAREG1005A1620" />
+        </div>
+
+        <div class="q-block">
+          <div class="q-label">Date of Visit <span class="req">*</span></div>
+          <input class="q-input" type="date" value="2026-05-26" />
+        </div>
+
+        <div class="q-block">
+          <div class="q-label">Gist of Conversation <span class="req">*</span></div>
+          <textarea class="q-input q-textarea" placeholder="Summarise key points from the conversation — issues raised, sentiment, competitor mentions, follow-up actions..."></textarea>
+        </div>
+
+        <div class="submit-row">
+          <button class="ms-btn-ghost">Clear form</button>
+          <button class="ms-btn">Submit →</button>
+        </div>
+      </div>
+
+      <div class="form-footer">Powered by Microsoft Forms · Responses stored in SharePoint</div>
+
+      <div class="ai-launch">
+        <button class="ai-btn" onclick="showDashboard()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l2 2"/></svg>
+          View AI-powered insights from 49 responses
+          <span class="ai-badge">LIVE</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 2: AI DASHBOARD -->
+<div id="screen-dash" class="screen">
+  <div class="dash-header">
+    <div class="dash-header-inner">
+      <div style="display:flex;align-items:center;">
+        <button class="back-btn" onclick="showForm()">← Form</button>
+        <div class="dash-logo-group">
+          <div class="dash-logo-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div>
+            <div class="dash-title">Connector Intelligence Hub</div>
+            <div class="dash-sub">Godrej Capital · AI-powered field research analysis</div>
+          </div>
+        </div>
+      </div>
+      <div class="dash-meta">
+        <div class="dash-meta-label">Last updated</div>
+        <div class="dash-meta-val">Today, 11:42 AM</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:960px;margin:0 auto;">
+  <div class="dash-body">
+    <div class="metric-row">
+      <div class="metric-card"><div class="metric-label">Total responses</div><div class="metric-val">49</div><div class="metric-sub"><span class="metric-up">↑ 12</span> this week</div></div>
+      <div class="metric-card"><div class="metric-label">Branches covered</div><div class="metric-val">19</div><div class="metric-sub">MH + GJ</div></div>
+      <div class="metric-card"><div class="metric-label">Avg. sentiment</div><div class="metric-val">Mixed</div><div class="metric-sub"><span class="metric-down">↓ Payout issues</span></div></div>
+      <div class="metric-card"><div class="metric-label">At-risk connectors</div><div class="metric-val">11</div><div class="metric-sub"><span class="metric-down">Needs follow-up</span></div></div>
+    </div>
+
+    <div class="chart-row">
+      <div class="chart-card">
+        <div class="chart-card-title">Connector class distribution</div>
+        <div class="legend-row">
+          <div class="legend-item"><div class="legend-sq" style="background:#5c2d91;"></div>C (45%)</div>
+          <div class="legend-item"><div class="legend-sq" style="background:#0f6cbd;"></div>B (37%)</div>
+          <div class="legend-item"><div class="legend-sq" style="background:#107c10;"></div>A (10%)</div>
+          <div class="legend-item"><div class="legend-sq" style="background:#ba7517;"></div>OG (8%)</div>
+        </div>
+        <div style="position:relative;width:100%;height:160px;"><canvas id="c1" role="img" aria-label="Connector class distribution donut chart">C 45%, B 37%, A 10%, OG 8%</canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title">Responses by state</div>
+        <div class="legend-row">
+          <div class="legend-item"><div class="legend-sq" style="background:#0f6cbd;"></div>Maharashtra (71%)</div>
+          <div class="legend-item"><div class="legend-sq" style="background:#ba7517;"></div>Gujarat (29%)</div>
+        </div>
+        <div style="position:relative;width:100%;height:160px;"><canvas id="c2" role="img" aria-label="Responses by state bar chart">Maharashtra 35, Gujarat 14.</canvas></div>
+      </div>
+    </div>
+
+    <div class="full-card">
+      <div class="chart-card-title" style="margin-bottom:16px;">Sentiment breakdown — AI classification of discussion notes</div>
+      <div class="sent-row"><div class="sent-label">Positive</div><div class="sent-bar-wrap"><div class="sent-bar" style="width:33%;background:#107c10;"></div></div><div class="sent-pct">33%</div></div>
+      <div class="sent-row"><div class="sent-label">Mixed</div><div class="sent-bar-wrap"><div class="sent-bar" style="width:41%;background:#ba7517;"></div></div><div class="sent-pct">41%</div></div>
+      <div class="sent-row"><div class="sent-label">Negative</div><div class="sent-bar-wrap"><div class="sent-bar" style="width:22%;background:#d13438;"></div></div><div class="sent-pct">22%</div></div>
+      <div class="sent-row"><div class="sent-label">Neutral</div><div class="sent-bar-wrap"><div class="sent-bar" style="width:4%;background:#888;"></div></div><div class="sent-pct">4%</div></div>
+    </div>
+
+    <div class="chart-card" style="margin-bottom:16px;">
+      <div class="chart-card-title">Top issues mentioned by connectors</div>
+      <div style="position:relative;width:100%;height:200px;"><canvas id="c3" role="img" aria-label="Top connector issues horizontal bar chart">Payout delays 28, SM responsiveness 19, Case rejection TAT 14, Competitor rates 11, Login friction 8.</canvas></div>
+    </div>
+
+    <div class="full-card">
+      <div class="chart-card-title" style="margin-bottom:14px;">Branch activity summary</div>
+      <table class="mini-table">
+        <thead><tr><th>Branch</th><th>Visits logged</th><th>Employees active</th><th>Avg sentiment</th></tr></thead>
+        <tbody>
+          <tr><td>Pandharpur</td><td>9</td><td>4</td><td><span class="status-dot" style="background:#ba7517;"></span>Mixed</td></tr>
+          <tr><td>Gandhidham</td><td>6</td><td>3</td><td><span class="status-dot" style="background:#d13438;"></span>Negative</td></tr>
+          <tr><td>Virar</td><td>4</td><td>2</td><td><span class="status-dot" style="background:#107c10;"></span>Positive</td></tr>
+          <tr><td>Chhatrapati Sambhaji Nagar</td><td>4</td><td>2</td><td><span class="status-dot" style="background:#ba7517;"></span>Mixed</td></tr>
+          <tr><td>Amalner</td><td>4</td><td>3</td><td><span class="status-dot" style="background:#107c10;"></span>Positive</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ai-card">
+      <div class="ai-card-header">
+        <div class="ai-card-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="ai-card-title">AI-generated qualitative insights</div>
+        <span class="ai-tag">Claude · GPT-4o</span>
+      </div>
+      <div class="insight-list">
+        <div class="insight-item"><div class="insight-dot dot-warn"></div><div class="insight-text"><strong>Payout delay is the #1 churn driver.</strong> 28 of 49 connectors explicitly cited delayed credit of payouts as their primary reason for reducing case flow to Godrej Capital — with competitors like LIC HF and Piramal Finance offering faster turnarounds (2–3 days) used as a direct benchmark.</div></div>
+        <div class="insight-item"><div class="insight-dot dot-warn"></div><div class="insight-text"><strong>SM relationship quality is bifurcated.</strong> Connectors with a proactive SM report significantly higher satisfaction and login intent. Those without dedicated SM access, or with SM churn, drop to C-class engagement — suggesting SM assignment stability should be a retention lever.</div></div>
+        <div class="insight-item"><div class="insight-dot dot-info"></div><div class="insight-text"><strong>Gujarat connectors show more competitor dependency.</strong> Gandhidham and Ahmedabad-Chandkheda connectors predominantly route cases through LIC HF and nationalised banks. Godrej Capital is used as a secondary channel — often for cases rejected elsewhere, lowering credit quality perception.</div></div>
+        <div class="insight-item"><div class="insight-dot dot-ok"></div><div class="insight-text"><strong>OG connectors represent high-value, low-effort retention opportunities.</strong> The 4 connectors classified OG report consistently positive experiences. Targeted recognition and priority processing could strengthen this segment and create referral flywheel effects.</div></div>
+        <div class="insight-item"><div class="insight-dot dot-info"></div><div class="insight-text"><strong>Pandharpur is the highest-volume branch but leans heavily C-class.</strong> With 9 connectors — the largest branch share — Pandharpur has significant dormant potential. A structured re-engagement campaign (SM visits, incentive nudges) could convert 3–4 connectors and materially impact case pipeline.</div></div>
+      </div>
+    </div>
+
+    <div class="dash-footer">Analysis generated using Claude · Based on 49 Microsoft Forms responses · Godrej Capital Internal Use</div>
+  </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+function showDashboard() {
+  document.getElementById('screen-form').classList.remove('active');
+  document.getElementById('screen-dash').classList.add('active');
+  setTimeout(initCharts, 80);
+}
+function showForm() {
+  document.getElementById('screen-dash').classList.remove('active');
+  document.getElementById('screen-form').classList.add('active');
+}
+let chartsInit = false;
+function initCharts() {
+  if (chartsInit) return;
+  chartsInit = true;
+  new Chart(document.getElementById('c1'), {
+    type: 'doughnut',
+    data: { labels: ['C','B','A','OG'], datasets: [{ data: [22,18,5,4], backgroundColor: ['#5c2d91','#0f6cbd','#107c10','#ba7517'], borderWidth: 0, hoverOffset: 4 }] },
+    options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { display: false } } }
+  });
+  new Chart(document.getElementById('c2'), {
+    type: 'bar',
+    data: { labels: ['Maharashtra','Gujarat'], datasets: [{ data: [35,14], backgroundColor: ['#0f6cbd','#ba7517'], borderWidth: 0, borderRadius: 4 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { grid: { color: 'rgba(0,0,0,0.06)' }, max: 40 } } }
+  });
+  document.getElementById('c3').parentElement.style.height = (5*42+70)+'px';
+  new Chart(document.getElementById('c3'), {
+    type: 'bar',
+    data: { labels: ['Payout delays','SM responsiveness','Case rejection TAT','Competitor rates','Login friction'], datasets: [{ data: [28,19,14,11,8], backgroundColor: ['#d13438','#ba7517','#ba7517','#0f6cbd','#888'], borderWidth: 0, borderRadius: 4 }] },
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { color: 'rgba(0,0,0,0.06)' }, max: 35 }, y: { grid: { display: false } } } }
+  });
+}
+</script>
+</body>
+</html>
